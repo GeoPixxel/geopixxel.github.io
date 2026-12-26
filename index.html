@@ -20,6 +20,7 @@
       <nav>
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
+        <a href="#visualizations">Visualizations</a>
         <a href="#map">Where</a>
         <a href="#team">Team</a>
         <a href="#publications">Publications</a>
@@ -89,9 +90,34 @@
     </div>
   </section>
 
+  <section id="visualizations" class="section alt">
+    <div class="container">
+      <p class="kicker">03 — Field notes</p>
+      <h2>Earth, visualized</h2>
+      <p class="lead">Data stories we build from open satellite and reanalysis data — oceans, air, fire, floods and a changing climate. Each one began as a LinkedIn post; click any card for the full story, data sources and the code behind it.</p>
+      <div class="filters" id="viz-filters" role="group" aria-label="Filter visualizations"></div>
+      <div class="grid projects" id="viz-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="modal" id="viz-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="viz-modal-title">
+      <button class="modal-x" aria-label="Close" data-close>&times;</button>
+      <img class="modal-img" id="viz-modal-img" alt="">
+      <div class="modal-body">
+        <span class="tag" id="viz-modal-cat"></span>
+        <h3 id="viz-modal-title"></h3>
+        <div id="viz-modal-caption"></div>
+        <div class="modal-tags" id="viz-modal-tags"></div>
+        <div class="modal-actions" id="viz-modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
   <section id="map" class="section">
     <div class="container">
-      <p class="kicker">03 — Where</p>
+      <p class="kicker">04 — Where</p>
       <h2>Places we've studied &amp; worked</h2>
       <p class="lead">From the Himalaya to the mid-Atlantic. Click a marker to learn more.</p>
       <div id="leaflet" class="mapbox"></div>
@@ -100,7 +126,7 @@
 
   <section id="expertise" class="section alt">
     <div class="container">
-      <p class="kicker">04 — Toolkit</p>
+      <p class="kicker">05 — Toolkit</p>
       <h2>Tools &amp; expertise</h2>
       <div class="tool-groups">
         <div><h4>GIS &amp; Remote Sensing</h4><div class="tags"><span>QGIS</span><span>ArcGIS Pro</span><span>ENVI</span><span>Google Earth Engine</span><span>SAR processing</span><span>OBIA</span></div></div>
@@ -120,7 +146,7 @@
 
   <section id="team" class="section">
     <div class="container">
-      <p class="kicker">05 — Team</p>
+      <p class="kicker">06 — Team</p>
       <h2>The people behind the pixels</h2>
       <div class="grid team">
         <article class="card person reveal">
@@ -155,7 +181,7 @@
 
   <section id="publications" class="section alt">
     <div class="container">
-      <p class="kicker">06 — Research</p>
+      <p class="kicker">07 — Research</p>
       <h2>Selected publications</h2>
       <ul class="pubs">
         <li class="reveal"><span class="yr">2025</span><div>Machine learning-based forest fire susceptibility mapping of Southern Mizoram, a part of Indo-Burma Biodiversity Hotspot. <em>Environmental Science and Pollution Research</em>.</div></li>
@@ -170,7 +196,7 @@
   <section id="contact" class="section">
     <div class="container contact-wrap">
       <div>
-        <p class="kicker">07 — Contact</p>
+        <p class="kicker">08 — Contact</p>
         <h2>Let's work together</h2>
         <p class="lead">Freelance and part-time projects, writing assignments, training and workshops. Tell us what you need and we'll reply within two working days.</p>
         <p><a href="mailto:geopixxel@gmail.com">geopixxel@gmail.com</a></p>
