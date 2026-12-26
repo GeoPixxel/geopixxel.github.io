@@ -58,7 +58,7 @@ document.querySelectorAll('.nav nav a').forEach(a => a.addEventListener('click',
 (() => {
   const el = document.getElementById('leaflet');
   if (!window.L || !el) return;
-  const map = L.map('leaflet', { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 40], 2);
+  const map = L.map('leaflet', { scrollWheelZoom: true, worldCopyJump: true }).setView([30, 40], 2);
   // Satellite imagery basemap (Google-Earth-like), free via Esri
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19
