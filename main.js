@@ -56,11 +56,20 @@ document.querySelectorAll('.nav nav a').forEach(a => a.addEventListener('click',
 
 // Interactive map
 (() => {
-  if (!window.L) return;
+  const el = document.getElementById('leaflet');
+  if (!window.L || !el) return;
   const map = L.map('leaflet', { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 40], 2);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18, crossOrigin: true
   }).addTo(map);
+  // Leaflet mis-measures a container that wasn't visible/sized at init — re-measure it.
+  const fix = () => map.invalidateSize();
+  addEventListener('load', fix);
+  setTimeout(fix, 400);
+  if ('IntersectionObserver' in window) {
+    const mo = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { fix(); mo.disconnect(); } }), { threshold: .01 });
+    mo.observe(el);
+  }
   const places = [
     [23.16, 92.94, 'Mizoram, India', 'Forest fire susceptibility &amp; burn severity mapping'],
     [24.80, 93.94, 'Imphal Valley, India', 'SAR + optical land cover &amp; air quality'],
