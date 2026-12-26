@@ -59,8 +59,8 @@ document.querySelectorAll('.nav nav a').forEach(a => a.addEventListener('click',
   const el = document.getElementById('leaflet');
   if (!window.L || !el) return;
   const map = L.map('leaflet', { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 40], 2);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18, crossOrigin: true
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
   }).addTo(map);
   // Leaflet mis-measures a container that wasn't visible/sized at init — re-measure it.
   const fix = () => map.invalidateSize();
