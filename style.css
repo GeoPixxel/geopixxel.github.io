@@ -110,8 +110,6 @@ a { color: var(--a1); }
 
 /* map */
 .mapbox { height: 440px; border-radius: 14px; border: 1px solid var(--line); margin-top: 1.5rem; z-index: 0; background: #0a1322; }
-/* render the light OSM tiles as a dark basemap to match the theme */
-.mapbox .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.8); }
 .mapbox .leaflet-container { background: #0a1322; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--ink); }
 .leaflet-popup-content b { color: var(--a1); }

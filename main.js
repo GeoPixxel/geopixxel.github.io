@@ -59,8 +59,13 @@ document.querySelectorAll('.nav nav a').forEach(a => a.addEventListener('click',
   const el = document.getElementById('leaflet');
   if (!window.L || !el) return;
   const map = L.map('leaflet', { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 40], 2);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+  // Satellite imagery basemap (Google-Earth-like), free via Esri
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19
+  }).addTo(map);
+  // Place & boundary labels on top, so countries and cities are named
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19, opacity: .9
   }).addTo(map);
   // Leaflet mis-measures a container that wasn't visible/sized at init — re-measure it.
   const fix = () => map.invalidateSize();
