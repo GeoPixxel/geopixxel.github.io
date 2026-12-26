@@ -73,6 +73,79 @@ document.querySelectorAll('.nav nav a').forEach(a => a.addEventListener('click',
   places.forEach(([la, lo, t, d]) => L.marker([la, lo], { icon }).addTo(map).bindPopup(`<b>${t}</b><br>${d}`));
 })();
 
+// Visualizations gallery (data-driven from posts.json)
+(() => {
+  const grid = document.getElementById('viz-grid');
+  const filterBar = document.getElementById('viz-filters');
+  if (!grid) return;
+
+  const LABELS = {
+    all: 'All', ocean: 'Ocean & coast', air: 'Air quality', climate: 'Climate',
+    flood: 'Floods', storm: 'Storms', fire: 'Fire', water: 'Water & drought',
+    urban: 'Urban', radar: 'Radar / SAR', systems: 'Earth systems'
+  };
+  const label = k => LABELS[k] || (k.charAt(0).toUpperCase() + k.slice(1));
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Turn a one-paragraph LinkedIn caption into readable lines
+  function fmtCaption(text) {
+    let t = text.replace(/\s*•\s*/g, '\n• ');
+    // break before emoji "section headers" (an emoji followed by a capitalised word)
+    t = t.replace(/\s(?=[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u{2B00}-\u{2BFF}]\s?[A-Z])/gu, '\n');
+    const lines = t.split('\n').map(s => s.trim()).filter(Boolean);
+    return lines.map(l => {
+      const head = /^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u{2B00}-\u{2BFF}]/u.test(l) && l.length < 60 && !l.startsWith('•');
+      return `<p class="cap-line${head ? ' cap-head' : ''}">${esc(l)}</p>`;
+    }).join('');
+  }
+
+  const modal = document.getElementById('viz-modal');
+  const mImg = document.getElementById('viz-modal-img');
+  function openModal(p) {
+    mImg.src = p.poster; mImg.alt = p.title;
+    document.getElementById('viz-modal-cat').textContent = label(p.category);
+    document.getElementById('viz-modal-title').textContent = p.title;
+    document.getElementById('viz-modal-caption').innerHTML = fmtCaption(p.caption);
+    document.getElementById('viz-modal-tags').innerHTML =
+      (p.hashtags || []).map(h => `<span>${esc(h)}</span>`).join('');
+    const acts = [];
+    if (p.codeUrl) acts.push(`<a class="btn btn-ghost btn-small" href="${p.codeUrl}" target="_blank" rel="noopener">View code →</a>`);
+    if (p.linkedinUrl) acts.push(`<a class="btn btn-small" href="${p.linkedinUrl}" target="_blank" rel="noopener">View on LinkedIn →</a>`);
+    document.getElementById('viz-modal-actions').innerHTML = acts.join('');
+    modal.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { modal.hidden = true; document.body.style.overflow = ''; }
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  fetch('posts.json').then(r => r.json()).then(posts => {
+    const cats = ['all', ...Array.from(new Set(posts.map(p => p.category)))];
+    filterBar.innerHTML = cats.map((c, i) =>
+      `<button class="chip${i === 0 ? ' active' : ''}" data-vf="${c}">${label(c)}</button>`).join('');
+
+    grid.innerHTML = posts.map((p, i) => `
+      <article class="proj reveal" data-cat="${p.category}" data-i="${i}">
+        <div class="viz-thumb" style="background-image:url('${p.poster}')"></div>
+        <div class="pbody">
+          <span class="tag">${label(p.category)}</span>
+          <h3>${esc(p.title)}</h3>
+        </div>
+      </article>`).join('');
+
+    grid.querySelectorAll('.proj').forEach(el => {
+      io.observe(el);
+      el.addEventListener('click', () => openModal(posts[+el.dataset.i]));
+    });
+
+    filterBar.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+      filterBar.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+      const f = b.dataset.vf;
+      grid.querySelectorAll('.proj').forEach(p =>
+        p.classList.toggle('hide', f !== 'all' && p.dataset.cat !== f));
+    }));
+  }).catch(e => { grid.innerHTML = '<p class="lead">Could not load visualizations.</p>'; console.error(e); });
+})();
+
 // Contact form → opens the visitor's email app
 function sendMail(e) {
   e.preventDefault();
